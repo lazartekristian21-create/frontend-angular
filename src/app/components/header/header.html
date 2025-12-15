@@ -1,0 +1,63 @@
+<nav class="navbar navbar-expand-lg navbar-lnu sticky-top">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">Temp Jobs</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/jobs" routerLinkActive="active">Find Jobs</a>
+        </li>
+
+       
+        <li class="nav-item" *ngIf="user?.role === 'employer'">
+          <a class="nav-link" routerLink="/post-job" routerLinkActive="active">Post Job</a>
+        </li>
+
+        <li class="nav-item" *ngIf="user?.role === 'admin'">
+          <a class="nav-link" routerLink="/post-job" routerLinkActive="active">Post Job</a>
+        </li>
+
+        <li class="nav-item" *ngIf="user?.role === 'seeker'">
+          <a class="nav-link" routerLink="/seeker-dashboard" routerLinkActive="active">Dashboard</a>
+        </li>
+
+    
+        <li class="nav-item" *ngIf="user?.role === 'employer'">
+          <a class="nav-link" routerLink="/employer-dashboard" routerLinkActive="active">Dashboard</a>
+        </li>
+
+        <li class="nav-item" *ngIf="user?.role === 'admin'">
+          <a class="nav-link" routerLink="/admin-dashboard" routerLinkActive="active">Dashboard</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center">
+
+        <!-- Logged-in state -->
+        <ng-container *ngIf="user; else loggedOut">
+          <span class="me-3 text-white">Hello, {{ user.name }}</span>
+          <div class="navbar-avatar me-3" style="cursor:pointer"
+              (click)="goToProfile()">{{ getInitials(user?.name) }}
+          </div>
+          <button class="btn btn-danger" (click)="logout()" routerLink="/">Logout</button>
+        </ng-container>
+
+        <!-- Logged-out state -->
+        <ng-template #loggedOut>
+          <a class="btn btn-outline-light me-2" routerLink="/login">Login</a>
+          <a class="btn btn-warning" routerLink="/register">Register</a>
+        </ng-template>
+
+      </div>
+    </div>
+  </div>
+</nav>

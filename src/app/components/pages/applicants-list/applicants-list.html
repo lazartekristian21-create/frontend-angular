@@ -1,0 +1,55 @@
+<div class="container my-5">
+  <h2>Job Applicants</h2>
+
+  <div *ngIf="applicants.length === 0" class="alert alert-warning">
+    No applicants yet.
+  </div>
+
+  <ul class="list-group" *ngIf="applicants.length > 0">
+      <li class="list-group-item mb-3 rounded-3" *ngFor="let a of applicants">
+
+        <h5>{{ a.user.name }}</h5>
+        <p>Email: {{ a.user.email }}</p>
+
+        <p><strong>Bio:</strong> {{ a.user.profile?.bio || 'Not set' }}</p>
+        <p><strong>Location:</strong> {{ a.user.profile?.location || 'Not set' }}</p>
+        <p><strong>Gender:</strong> {{ a.user.profile?.gender || 'Not set' }}</p>
+        <p><strong>Contact:</strong> {{ a.user.profile?.contact || a.mobile_number }}</p>
+        <p><strong>Applied on:</strong> {{ a.created_at | date:'mediumDate' }}</p>
+
+        <p>Status: <strong>{{ a.status }}</strong></p>
+
+        <p *ngIf="a.resume">
+          <strong>Resume:</strong>
+          <a [href]="'http://localhost:8000/storage/' + a.resume"
+            target="_blank"
+            class="btn btn-outline-primary btn-sm ms-2"> View Resume</a>
+        </p>
+
+        <p *ngIf="!a.resume">
+          <strong>Resume:</strong> Not uploaded
+        </p>
+
+
+        <button *ngIf="a.status === 'pending'"
+                class="btn btn-success btn-sm me-2"
+                (click)="approve(a)">
+          Approve
+        </button>
+
+        <button *ngIf="a.status === 'pending'"
+                class="btn btn-danger btn-sm me-2"
+                (click)="reject(a)">
+          Reject
+        </button>
+
+        <button *ngIf="a.status === 'approved'"
+                class="btn btn-primary btn-sm"
+                (click)="hire(a)">
+          Mark as Hired
+        </button>
+
+      </li>
+
+  </ul>
+</div>

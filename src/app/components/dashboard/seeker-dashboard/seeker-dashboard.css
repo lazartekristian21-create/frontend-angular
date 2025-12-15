@@ -1,0 +1,33 @@
+.dashboard-container {
+  display: flex;
+}
+
+/* LEFT SIDEBAR */
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #faf8f8f0;
+  border-right: 1px solid #eee;
+  flex-shrink: 0; /* IMPORTANT: prevents sidebar from stretching */
+}
+
+/* RIGHT SIDE CONTENT */
+.content {
+  flex-grow: 1;
+  background: #fafafa;
+}
+
+.avatar-center {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #e6f5f1;   /* light green */
+  color: #009688;        /* teal text */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin: 0 auto;        /* center horizontally */
+}
+

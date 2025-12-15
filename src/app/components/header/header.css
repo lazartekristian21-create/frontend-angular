@@ -1,0 +1,14 @@
+.navbar-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #e6f5f1;  /* light green */
+  color: #009688;       /* teal */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+

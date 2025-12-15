@@ -1,0 +1,31 @@
+<div class="container my-5" *ngIf="!loading">
+  <div class="card p-4">
+    <h3>Edit Job</h3>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <input class="form-control mb-2" formControlName="title" placeholder="Job Title">
+
+      <textarea class="form-control mb-2" formControlName="description" rows="4"></textarea>
+
+      <input class="form-control mb-2" formControlName="location" placeholder="Location">
+
+      <div class="mb-2">
+          <select formControlName="job_type" class="form-select">
+            <option value="">Select Job Type</option>
+            <option value="service">Service</option>
+            <option value="labor">Labor</option>
+          </select>
+        </div>
+
+      <input class="form-control mb-3" formControlName="duration" placeholder="Duration">
+
+      <div class="mb-2">
+            <input type="number" formControlName="salary" class="form-control" placeholder="Salary (hour/day)">
+      </div>
+
+      <button class="btn btn-primary w-100">Save Changes</button>
+
+    </form>
+  </div>
+</div>

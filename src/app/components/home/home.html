@@ -1,0 +1,41 @@
+<div class="container my-5 text-center">
+  <h1 class="display-4">Find a Temporary Job</h1>
+  <div class="row justify-content-center my-4">
+    <div class="col-md-8">
+      <div class="input-group input-group-lg">
+        <input type="text" class="form-control" [(ngModel)]="q" placeholder="Search for jobs..." />
+        <button class="btn btn-outline-secondary" (click)="search()">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-5 gx-4">
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="d-flex align-items-center">
+          <i class="fas fa-user-circle fa-3x me-3"></i>
+          <div>
+            <h3>I am a job seeker</h3>
+            <p>Find short-term work around Tacloban City</p>
+            <a class="btn btn-primary" routerLink="/register" (click)="prefill('seeker')">Register</a>
+            <a class="btn btn-outline-secondary ms-2" routerLink="/jobs">Browse Jobs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="d-flex align-items-center">
+          <i class="fas fa-briefcase fa-3x me-3"></i>
+          <div>
+            <h3>I am an employer</h3>
+            <p>Post temporary jobs and hire quickly</p>
+            <a class="btn btn-primary" routerLink="/register" (click)="prefill('employer')">Register</a>
+            <a class="btn btn-outline-secondary ms-2" routerLink="/post-job">Post a Job</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

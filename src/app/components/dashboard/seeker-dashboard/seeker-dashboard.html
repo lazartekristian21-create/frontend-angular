@@ -1,0 +1,35 @@
+<div class="dashboard-container">
+
+  <div class="content p-4">
+
+    <h4>My Applications</h4>
+    <h6 class="fw-normal">Manage your applications</h6>
+
+
+    <div *ngIf="myApplications.length === 0" class="text-muted mt-3">
+      You haven't applied to any jobs yet.
+    </div>
+
+    <div *ngIf="myApplications.length > 0" class="list-group mt-3">
+
+      <a class="list-group-item list-group-item-action mb-3 rounded-3 p-3 shadow-sm"
+         *ngFor="let app of myApplications"
+         [routerLink]="['/job', app.job.id]">
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="mb-0">{{ app.job.title }}</h5>
+          <small class="text-muted">{{ app.job.location }}</small>
+        </div>
+
+        <div class="text-muted small mb-2">
+          Type: <strong>{{ app.job.job_type }}</strong> |
+          Status: <strong>{{ app.status }}</strong>
+        </div>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

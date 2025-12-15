@@ -1,0 +1,47 @@
+<div class="container my-5 py-3">
+  <h2>Available Jobs</h2>
+
+  <!-- SEARCH + FILTER -->
+  <div class="d-flex gap-2 mb-3">
+    <input type="text"
+           class="form-control"
+           [(ngModel)]="search"
+           (keyup.enter)="onSearch()"
+           placeholder="Search jobs...">
+
+    <select class="form-select" [(ngModel)]="typeFilter" (change)="onTypeChange()">
+      <option value="">Job Types</option>
+      <option value="service">Service</option>
+      <option value="labor">Labor</option>
+    </select>
+
+    <button class="btn btn-primary" (click)="onSearch()">Search</button>
+  </div>
+
+  <!-- JOB LIST -->
+  <div *ngIf="jobs.length === 0" class="alert alert-light">No jobs found</div>
+
+  <div class="list-group">
+    <div class="list-group-item mb-3 rounded-3" *ngFor="let job of jobs">
+      <div class="d-flex w-100 justify-content-between">
+        <h5>{{ job.title }}</h5>
+        <small>{{ job.location }}</small>
+      </div>
+
+      <p class="mb-1" [innerHTML]="job.description | slice:0:140"></p>
+
+      <small>
+        Type: {{ job.job_type }} |
+        Duration: {{ job.duration }} days |
+        Salary: ₱{{ job.salary }} |
+        Posted: {{ job.created_at | date:'shortDate' }}
+      </small>
+
+      <div class="mt-2">
+        <button class="btn btn-primary" (click)="goToJobDetail(job.id)">
+          Job Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

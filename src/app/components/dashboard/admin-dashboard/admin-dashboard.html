@@ -1,0 +1,21 @@
+<div class="container my-5">
+  <h2>Admin Dashboard</h2>
+
+  <h4 class="mt-4">Users</h4>
+  <div *ngIf="users.length === 0" class="alert alert-light">No users found</div>
+  <ul class="list-group mb-4">
+    <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let user of users">
+      {{ user.name }} ({{ user.email }})
+      <button class="btn btn-danger btn-sm" (click)="deleteUser(user)">Delete</button>
+    </li>
+  </ul>
+
+  <h4>Jobs</h4>
+  <div *ngIf="jobs.length === 0" class="alert alert-light">No jobs found</div>
+  <ul class="list-group">
+    <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let job of jobs">
+      {{ job.title }} ({{ job.status }})
+      <button class="btn btn-danger btn-sm" (click)="deleteJob(job)">Delete</button>
+    </li>
+  </ul>
+</div>
